@@ -2,17 +2,21 @@
 
 import { useEffect, useState } from "react";
 import ChatBox from "./ChatBox";
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
 
 type Profile = {
   name: string;
   title: string;
   about: string;
-  skills: string[];
-  projects: { name: string; description: string }[];
   education: string;
   github: string;
+  skills: string[];
+  projects: { name: string; description: string }[];
 };
+
+const heading = "text-2xl font-semibold text-teal-400";
+const card = "rounded-2xl border border-teal-900 p-5";
 
 export default function Home() {
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -24,41 +28,71 @@ export default function Home() {
   }, []);
 
   if (!profile) return <p className="p-6">Loading...</p>;
+
   return (
-        <main className="mx-auto min-h-screen max-w-3xl space-y-12 px-6 py-16">
-      <section>
-        <h1 className="text-4xl font-bold">{profile.name}</h1>
-        <p className="mt-2">{profile.title}</p>
-        <p className="mt-1 opacity-70">{profile.education}</p>
-        <a className="mt-4 inline-block rounded-lg border px-4 py-2" href={profile.github} target="_blank" rel="noreferrer">
-          View my GitHub
-        </a>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold">About</h2>
-        <p className="mt-3">{profile.about}</p>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold">Skills</h2>
-        <ul className="mt-3 flex flex-wrap gap-2">
-          {profile.skills.map((skill) => (
-            <li key={skill} className="rounded-full border px-3 py-1">{skill}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold">Projects</h2>
-        {profile.projects.map((project) => (
-          <div key={project.name} className="mt-3 rounded-xl border p-4">
-            <h3 className="font-bold">{project.name}</h3>
-            <p>{project.description}</p>
+    <>
+      <nav className="sticky top-0 z-10 border-b border-teal-900 bg-[#04110f]/90">
+        <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-3 px-6 py-4">
+          <span className="font-bold text-teal-400">{profile.name}</span>
+          <div className="flex gap-5 text-sm">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
           </div>
-        ))}
-      </section>
-      <ChatBox />
-    </main>
+        </div>
+      </nav>
+
+      <main className="mx-auto max-w-5xl space-y-12 px-6 py-12">
+        <section className="grid items-center gap-8 md:grid-cols-2">
+          <div>
+            <h1 className="text-5xl font-bold">
+              Hi, I’m <span className="text-teal-400">{profile.name}</span>
+            </h1>
+            <p className="mt-4 text-lg font-semibold">{profile.title}</p>
+            <p className="mt-1 opacity-70">{profile.education}</p>
+            <div className="mt-6 flex gap-3">
+              <a href="#projects" className="rounded-full bg-teal-500 px-5 py-2 font-semibold text-black">View my projects</a>
+              <a href={profile.github} target="_blank" rel="noreferrer" className="rounded-full border border-teal-500 px-5 py-2">GitHub</a>
+            </div>
+          </div>
+          <img src="/profile.png" alt={profile.name} className="mx-auto max-h-96 drop-shadow-[0_0_40px_#14b8a6]" />
+        </section>
+
+        <section id="about" className={`scroll-mt-28 ${card}`}>
+          <h2 className={heading}>About me</h2>
+          <p className="mt-3">{profile.about}</p>
+        </section>
+
+        <section id="skills" className="scroll-mt-28">
+          <h2 className={heading}>Skills</h2>
+          <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-5">
+            {profile.skills.map((skill) => (
+              <li key={skill} className="rounded-xl border border-teal-900 p-4 text-center">{skill}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="projects" className="scroll-mt-28">
+          <h2 className={heading}>Projects</h2>
+          <div className="mt-3 grid gap-4 md:grid-cols-2">
+            {profile.projects.map((project) => (
+              <div key={project.name} className={card}>
+                <h3 className="font-bold">{project.name}</h3>
+                <p className="mt-2 opacity-80">{project.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <details className="fixed bottom-4 right-4 z-20">
+        <summary className="ml-auto w-fit cursor-pointer list-none rounded-full bg-teal-500 px-5 py-3 font-semibold text-black">
+          Ask Troy AI
+        </summary>
+        <div className="mt-3 max-h-[70vh] w-[calc(100vw-2rem)] max-w-sm overflow-y-auto rounded-2xl border border-teal-700 bg-[#031c1b] p-4">
+          <ChatBox />
+        </div>
+      </details>
+    </>
   );
 }
