@@ -2,6 +2,10 @@ import json
 from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from dotenv import load_dotenv
+from google import genai
+from google.genai import types
+from pydantic import BaseModel, Field
 
 app = FastAPI()
 
@@ -20,3 +24,23 @@ def health():
 def get_profile():
     path = Path(__file__).parent / "data" / "profile.json"
     return json.loads(path.read_text(encoding="utf-8"))
+
+load_dotenv()
+client = genai.Client()
+
+class Question(BaseModel):
+    message: str = Field(min_length=1, max_length=500)
+
+@app.post("/api/chat")
+def chat(q: Question):
+    response = client.models.generate_content(
+        model="gemini-3.5-flash-lite",
+        contents=q.message,
+        config=types.GenerateContentConfig(
+            system_instruction=(
+                "Answer questions about this person using only this profile. "
+                f"If it isn't there, say you don't know.\n{get_profile()}"
+            )
+        ),
+    )
+    return {"reply": response.text}

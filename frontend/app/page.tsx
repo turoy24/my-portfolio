@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ChatBox from "./ChatBox";
 
 type Profile = {
   name: string;
@@ -50,6 +51,7 @@ export default function Home() {
           </div>
         ))}
       </section>
+      <ChatBox />
     </main>
   );
 }
