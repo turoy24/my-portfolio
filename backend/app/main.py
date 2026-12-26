@@ -10,9 +10,11 @@ import time
 from fastapi import HTTPException, Request
 import os
 from typing import Literal
+from app.feedback import router as feedback_router
 
 load_dotenv()
 app = FastAPI()
+app.include_router(feedback_router)
 
 app.add_middleware(
     CORSMiddleware,

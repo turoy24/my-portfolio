@@ -6,6 +6,7 @@ import About from "./about/page";
 import Skills from "./skills/page";
 import Projects from "./projects/page";
 import Photo from "./Photo";
+import Feedback from "./Feedback";
 
 export default function Home() {
   const p = useProfile();
@@ -28,6 +29,7 @@ export default function Home() {
       <div id="about"><About /></div>
       <Reveal><Skills /></Reveal>
       <Reveal><Projects /></Reveal>
+      <Reveal><Feedback /></Reveal>
     </div>
   );
 }

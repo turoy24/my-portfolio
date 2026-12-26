@@ -55,4 +55,4 @@ a.rounded-full:hover, button:hover, summary:hover { box-shadow: 0 0 22px rgba(45
   * { animation: none !important; scroll-behavior: auto !important; }
 }
 
-#home, #about, #skills, #projects, #contact { scroll-margin-top: 6rem; }
+#home, #about, #skills, #projects, #feedback, #contact { scroll-margin-top: 6rem; }
