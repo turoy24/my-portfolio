@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
 
 export default function ChatBox() {
   const [message, setMessage] = useState("");
@@ -12,7 +13,7 @@ export default function ChatBox() {
     setLoading(true);
     setReply("");
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/chat", {
+      const res = await fetch(`${API_URL}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message }),

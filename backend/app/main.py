@@ -8,12 +8,14 @@ from google.genai import types
 from pydantic import BaseModel, Field
 import time
 from fastapi import HTTPException, Request
+import os
 
+load_dotenv()
 app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=[os.getenv("FRONTEND_URL", "http://localhost:3000")],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -27,7 +29,6 @@ def get_profile():
     path = Path(__file__).parent / "data" / "profile.json"
     return json.loads(path.read_text(encoding="utf-8"))
 
-load_dotenv()
 client = genai.Client()
 
 class Question(BaseModel):

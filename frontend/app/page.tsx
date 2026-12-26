@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import ChatBox from "./ChatBox";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
 
 type Profile = {
   name: string;
@@ -17,7 +18,7 @@ export default function Home() {
   const [profile, setProfile] = useState<Profile | null>(null);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/profile")
+    fetch(`${API_URL}/api/profile`)
       .then((res) => res.json())
       .then(setProfile);
   }, []);
