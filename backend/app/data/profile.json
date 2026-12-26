@@ -9,7 +9,9 @@
   "projects": [
     {
       "name": "ComputerERP",
-      "description": "Academic ERP project for a computer parts business. I worked on inventory and warehouse management."
+      "description": "Academic ERP project for a computer parts business. I worked on inventory and warehouse management.",
+      "image": "/projects/computer-erp.png",
+      "technologies": ["Next.js", "FastAPI", "PostgreSQL"]
     }
   ]
 }

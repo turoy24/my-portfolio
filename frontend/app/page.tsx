@@ -13,7 +13,12 @@ type Profile = {
   github: string;
   email: string;
   skills: string[];
-  projects: { name: string; description: string }[];
+    projects: {
+    name: string;
+    description: string;
+    image?: string;
+    technologies?: string[];
+  }[];
 };
 
 const heading = "text-2xl font-semibold text-teal-400";
@@ -80,8 +85,16 @@ export default function Home() {
           <div className="mt-3 grid gap-4 md:grid-cols-2">
             {profile.projects.map((project) => (
               <div key={project.name} className={card}>
+                {project.image && (
+                  <img src={project.image} alt={`${project.name} screenshot`} className="mb-4 aspect-video w-full rounded-xl object-cover object-top" />
+                )}
                 <h3 className="font-bold">{project.name}</h3>
                 <p className="mt-2 opacity-80">{project.description}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {project.technologies?.map((tech) => (
+                    <span key={tech} className="rounded-md bg-teal-900/40 px-2 py-1 text-xs">{tech}</span>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
