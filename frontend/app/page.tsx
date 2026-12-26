@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react";
 import ChatBox from "./ChatBox";
+import Skills from "./Skills";
+import ProjectDetails from "./ProjectDetails";
+import { Typing, Reveal } from "./Effects";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
 
@@ -18,11 +21,14 @@ type Profile = {
     description: string;
     image?: string;
     technologies?: string[];
+    role?: string;
+    features?: string[];
   }[];
 };
 
 const heading = "text-2xl font-semibold text-teal-400";
-const card = "rounded-2xl border border-teal-900 p-5";
+const card = "rounded-2xl border border-teal-900 p-5 transition hover:-translate-y-1 hover:border-teal-400";
+const outline = "whitespace-nowrap rounded-full border border-teal-500 px-5 py-2";
 
 export default function Home() {
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -56,57 +62,60 @@ export default function Home() {
               Hi, I’m <span className="text-teal-400">{profile.name}</span>
             </h1>
             <p className="mt-4 text-lg font-semibold">{profile.title}</p>
-            <p className="mt-1 opacity-70">{profile.education}</p>
+            <p className="mt-2 min-h-14 text-lg">I build <Typing /></p>
+            <p className="opacity-70">{profile.education}</p>
             <div className="mt-6 flex flex-wrap gap-3 text-sm">
               <a href="#projects" className="whitespace-nowrap rounded-full bg-teal-500 px-5 py-2 font-semibold text-black">View my projects</a>
-              <a href={profile.github} target="_blank" rel="noreferrer" className="whitespace-nowrap rounded-full border border-teal-500 px-5 py-2">GitHub</a>
-              <a href="/resume.pdf" download className="whitespace-nowrap rounded-full border border-teal-500 px-5 py-2">Download CV</a>
+              <a href={profile.github} target="_blank" rel="noreferrer" className={outline}>GitHub</a>
+              <a href="/resume.pdf" download className={outline}>Download CV</a>
             </div>
           </div>
           <img src="/profile.png" alt={profile.name} className="mx-auto max-h-96 drop-shadow-[0_0_40px_#14b8a6]" />
         </section>
 
-        <section id="about" className={`scroll-mt-28 ${card}`}>
-          <h2 className={heading}>About me</h2>
-          <p className="mt-3">{profile.about}</p>
-        </section>
+        <Reveal>
+          <section id="about" className={`scroll-mt-28 ${card}`}>
+            <h2 className={heading}>About me</h2>
+            <p className="mt-3">{profile.about}</p>
+          </section>
+        </Reveal>
 
-        <section id="skills" className="scroll-mt-28">
-          <h2 className={heading}>Skills</h2>
-          <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-5">
-            {profile.skills.map((skill) => (
-              <li key={skill} className="rounded-xl border border-teal-900 p-4 text-center">{skill}</li>
-            ))}
-          </ul>
-        </section>
+        <Reveal>
+          <Skills skills={profile.skills} projects={profile.projects} />
+        </Reveal>
 
-        <section id="projects" className="scroll-mt-28">
-          <h2 className={heading}>Projects</h2>
-          <div className="mt-3 grid gap-4 md:grid-cols-2">
-            {profile.projects.map((project) => (
-              <div key={project.name} className={card}>
-                {project.image && (
-                  <img src={project.image} alt={`${project.name} screenshot`} className="mb-4 aspect-video w-full rounded-xl object-cover object-top" />
-                )}
-                <h3 className="font-bold">{project.name}</h3>
-                <p className="mt-2 opacity-80">{project.description}</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {project.technologies?.map((tech) => (
-                    <span key={tech} className="rounded-md bg-teal-900/40 px-2 py-1 text-xs">{tech}</span>
-                  ))}
+        <Reveal>
+          <section id="projects" className="scroll-mt-28">
+            <h2 className={heading}>Projects</h2>
+            <div className="mt-3 grid gap-4 md:grid-cols-2">
+              {profile.projects.map((project) => (
+                <div key={project.name} className={card}>
+                  {project.image && (
+                    <img src={project.image} alt={`${project.name} screenshot`} className="mb-4 aspect-video w-full rounded-xl object-contain" />
+                  )}
+                  <h3 className="font-bold">{project.name}</h3>
+                  <p className="mt-2 opacity-80">{project.description}</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {project.technologies?.map((tech) => (
+                      <span key={tech} className="rounded-md bg-teal-900/40 px-2 py-1 text-xs">{tech}</span>
+                    ))}
+                  </div>
+                                    <ProjectDetails name={project.name} role={project.role} features={project.features} />
                 </div>
-              </div>
-            ))}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
+        </Reveal>
 
-        <section id="contact" className={`scroll-mt-28 ${card}`}>
-          <h2 className={heading}>Contact</h2>
-          <p className="mt-3">Let’s build something together.</p>
-          <a className="mt-3 inline-block text-teal-400 underline" href={`mailto:${profile.email}`}>
-            {profile.email}
-          </a>
-        </section>
+        <Reveal>
+          <section id="contact" className={`scroll-mt-28 ${card}`}>
+            <h2 className={heading}>Contact</h2>
+            <p className="mt-3">Let’s build something together.</p>
+            <a className="mt-3 inline-block text-teal-400 underline" href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>
+          </section>
+        </Reveal>
       </main>
 
       <details className="fixed bottom-4 right-4 z-20">

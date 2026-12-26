@@ -11,7 +11,9 @@
       "name": "ComputerERP",
       "description": "Academic ERP project for a computer parts business. I worked on inventory and warehouse management.",
       "image": "/projects/computer-erp.png",
-      "technologies": ["Next.js", "FastAPI", "PostgreSQL"]
+      "technologies": ["Next.js", "FastAPI", "PostgreSQL"],
+      "role": "Inventory and Warehouse Management developer",
+      "features": ["Item management", "Warehouse management", "Stock monitoring", "Stock transactions"]
     }
   ]
 }
