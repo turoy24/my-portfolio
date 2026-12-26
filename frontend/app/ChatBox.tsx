@@ -12,10 +12,10 @@ const suggestions = [
 
 export default function ChatBox() {
   const [message, setMessage] = useState("");
-    const [chat, setChat] = useState<{ role: "user" | "model"; text: string }[]>([]);
+  const [chat, setChat] = useState<{ role: "user" | "model"; text: string }[]>([]);
   const [loading, setLoading] = useState(false);
 
-    async function send(question = message) {
+  async function send(question = message) {
     if (!question.trim() || loading) return;
     const history = chat.slice(-6).map((t) => ({ ...t, text: t.text.slice(0, 2000) }));
     setLoading(true);
@@ -30,7 +30,7 @@ export default function ChatBox() {
       });
       if (res.status === 429) text = "Too many questions. Please wait a minute.";
       else if (res.ok) text = (await res.json()).reply;
-    } catch {}
+    } catch { }
     setChat((c) => [...c, { role: "model", text }]);
     setLoading(false);
   }
