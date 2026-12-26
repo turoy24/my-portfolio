@@ -1,19 +1,99 @@
 @import "tailwindcss";
 
-@theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-html {
-  scroll-behavior: smooth;
-  color-scheme: dark;
-  background: #04110f;
-}
+html { scroll-behavior: smooth; color-scheme: dark; background: #020f0d; }
 
 body {
   min-height: 100vh;
-  background: radial-gradient(circle at 75% 15%, #0f3d36, #04110f 45%);
-  color: #e2e8f0;
-  font-family: Arial, Helvetica, sans-serif;
+  color: #e6f5f1;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background:
+    linear-gradient(rgba(45,212,191,.05) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(45,212,191,.05) 1px, transparent 1px) 0 0 / 44px 44px,
+    radial-gradient(ellipse at 80% 0%, #0b6b58, transparent 50%),
+    radial-gradient(ellipse at 0% 60%, #064e46, transparent 45%),
+    #020f0d;
+}
+
+nav { backdrop-filter: blur(12px); box-shadow: 0 8px 30px rgba(16,185,129,.12); }
+nav a:hover { color: #2dd4bf; }
+
+main > section:first-child { min-height: 75vh; }
+main h1 { font-size: clamp(2.75rem, 7vw, 4.5rem); line-height: 1.05; }
+main h1 span {
+  background: linear-gradient(90deg, #34d399, #22d3ee);
+  background-clip: text;
+  color: transparent;
+}
+
+main > section:first-child img {
+  background: radial-gradient(circle, rgba(16,185,129,.55), transparent 68%);
+  border-bottom: 3px solid #2dd4bf;
+  border-radius: 0 0 50% 50%;
+  animation: float 5s ease-in-out infinite;
+}
+
+#about, #contact, #projects .grid > div {
+  background: linear-gradient(145deg, rgba(16,185,129,.14), rgba(3,28,27,.75));
+  border-color: rgba(45,212,191,.3);
+  box-shadow: 0 20px 50px rgba(0,0,0,.4);
+}
+
+#projects .grid { grid-template-columns: 1fr; }
+
+#skills button {
+  background: rgba(6,78,70,.45);
+  box-shadow: 0 8px 20px rgba(0,0,0,.3);
+}
+
+main h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-top: .4rem;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #10b981, #22d3ee);
+}
+
+a, button, summary { transition: box-shadow .25s, color .25s; }
+a.rounded-full:hover, button:hover, summary:hover { box-shadow: 0 0 22px rgba(45,212,191,.55); }
+
+@keyframes float { 50% { translate: 0 -12px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; scroll-behavior: auto !important; }
+}
+
+@media (min-width: 900px) {
+  main {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.25rem;
+    max-width: 1200px;
+    padding-top: 1rem;
+  }
+  nav > div { max-width: 1200px; }
+  main > * { margin: 0 !important; }
+
+  main > :nth-child(1) { grid-column: 1 / -1; }
+  main > :nth-child(2) { grid-column: span 5; }
+  main > :nth-child(3) { grid-column: span 7; }
+  main > :nth-child(4) { grid-column: span 8; }
+  main > :nth-child(5) { grid-column: span 4; }
+  main > div > section { height: 100%; }
+
+  main > section:first-child { min-height: 0; }
+  main > section:first-child img { max-height: 320px; }
+  main h1 { font-size: 3.25rem; }
+
+  #skills button { padding: .6rem 1rem; }
+
+  #projects .grid > div:has(> img) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.25rem;
+    align-content: center;
+  }
+  #projects .grid > div > img { grid-row: 1 / span 4; align-self: center; margin: 0; }
+  #projects .grid > div > button { justify-self: start; }
 }
