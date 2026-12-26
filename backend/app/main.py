@@ -6,6 +6,8 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
+import time
+from fastapi import HTTPException, Request
 
 app = FastAPI()
 
@@ -31,8 +33,16 @@ client = genai.Client()
 class Question(BaseModel):
     message: str = Field(min_length=1, max_length=500)
 
+recent_requests: dict[str, list[float]] = {}
+
 @app.post("/api/chat")
-def chat(q: Question):
+def chat(q: Question, request: Request):
+    ip = request.client.host
+    now = time.time()
+    recent = [t for t in recent_requests.get(ip, []) if now - t < 60]
+    if len(recent) >= 5:
+        raise HTTPException(status_code=429, detail="Too many questions. Try again in a minute.")
+    recent_requests[ip] = recent + [now]
     response = client.models.generate_content(
         model="gemini-3.5-flash-lite",
         contents=q.message,
