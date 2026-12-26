@@ -9,6 +9,8 @@ type Profile = {
   about: string;
   skills: string[];
   projects: { name: string; description: string }[];
+  education: string;
+  github: string;
 };
 
 export default function Home() {
@@ -22,10 +24,14 @@ export default function Home() {
 
   if (!profile) return <p className="p-6">Loading...</p>;
   return (
-    <main className="mx-auto max-w-3xl space-y-12 p-6">
+        <main className="mx-auto min-h-screen max-w-3xl space-y-12 px-6 py-16">
       <section>
         <h1 className="text-4xl font-bold">{profile.name}</h1>
         <p className="mt-2">{profile.title}</p>
+        <p className="mt-1 opacity-70">{profile.education}</p>
+        <a className="mt-4 inline-block rounded-lg border px-4 py-2" href={profile.github} target="_blank" rel="noreferrer">
+          View my GitHub
+        </a>
       </section>
 
       <section>

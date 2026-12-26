@@ -1,9 +1,14 @@
 {
-  "name": "Your Name",
+  "name": "Troy D. Dacillo",
   "title": "IT Student, Software Development",
-  "about": "Write two or three sentences about yourself.",
-  "skills": ["Python", "FastAPI", "Next.js"],
+  "about": "I'm a BSIT student who enjoys building applications and solving problems with technology.",
+  "education": "BS Information Technology, Pamantasan ng Lungsod ng San Pablo",
+  "github": "https://github.com/turoy24",
+  "skills": ["Python", "FastAPI", "Next.js", "TypeScript", "Tailwind CSS"],
   "projects": [
-    { "name": "Project name", "description": "What it does and what you did." }
+    {
+      "name": "ComputerERP",
+      "description": "Academic ERP project for a computer parts business. I worked on inventory and warehouse management."
+    }
   ]
 }
