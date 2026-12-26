@@ -37,7 +37,7 @@ const empty: Profile = {
 const ProfileContext = createContext<Profile>(empty);
 export const useProfile = () => useContext(ProfileContext);
 
-const links = [["/", "Home"], ["/about", "About"], ["/skills", "Skills"], ["/projects", "Projects"], ["#contact", "Contact"]];
+const links = [["#home", "Home"], ["#about", "About"], ["#skills", "Skills"], ["#projects", "Projects"], ["#contact", "Contact"]];
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   const [profile, setProfile] = useState<Profile>(empty);

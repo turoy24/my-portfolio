@@ -24,12 +24,6 @@ nav a:hover { color: #2dd4bf; }
   background-clip: text;
   color: transparent;
 }
-.hero img {
-  background: radial-gradient(circle, rgba(16,185,129,.55), transparent 68%);
-  border-bottom: 3px solid #2dd4bf;
-  border-radius: 0 0 50% 50%;
-  animation: float 5s ease-in-out infinite;
-}
 
 #about, #contact, #projects .grid > div {
   background: linear-gradient(145deg, rgba(16,185,129,.14), rgba(3,28,27,.75));
@@ -60,3 +54,5 @@ a.rounded-full:hover, button:hover, summary:hover { box-shadow: 0 0 22px rgba(45
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; scroll-behavior: auto !important; }
 }
+
+#home, #about, #skills, #projects, #contact { scroll-margin-top: 6rem; }

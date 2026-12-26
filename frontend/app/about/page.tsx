@@ -2,6 +2,7 @@
 
 import { useProfile } from "../Shell";
 import { Reveal } from "../Effects";
+import Photo from "../Photo";
 
 const card = "rounded-2xl border border-teal-800 bg-teal-950/40 p-6";
 
@@ -16,7 +17,7 @@ export default function About() {
           <p className="text-lg leading-relaxed">{p.about}</p>
           <p className="mt-6 text-2xl italic text-teal-300">Code. Learn. Grow.</p>
         </div>
-        <img src="/profile.png" alt={p.name} className="mx-auto max-h-64 rounded-2xl" />
+        <Photo spot="about" />
       </div>
 
       <Reveal>
