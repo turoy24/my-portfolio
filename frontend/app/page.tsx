@@ -49,7 +49,7 @@ export default function Home() {
         </div>
       </nav>
 
-      <main className="mx-auto max-w-5xl space-y-12 px-6 py-12">
+      <main className="mx-auto max-w-5xl space-y-12 px-6 pt-12 pb-28">
         <section className="grid items-center gap-8 md:grid-cols-2">
           <div>
             <h1 className="text-5xl font-bold">
@@ -57,10 +57,10 @@ export default function Home() {
             </h1>
             <p className="mt-4 text-lg font-semibold">{profile.title}</p>
             <p className="mt-1 opacity-70">{profile.education}</p>
-            <div className="mt-6 flex gap-3">
-              <a href="#projects" className="rounded-full bg-teal-500 px-5 py-2 font-semibold text-black">View my projects</a>
-              <a href={profile.github} target="_blank" rel="noreferrer" className="rounded-full border border-teal-500 px-5 py-2">GitHub</a>
-              <a href="/resume.pdf" download className="rounded-full border border-teal-500 px-5 py-2">Download CV</a>
+            <div className="mt-6 flex flex-wrap gap-3 text-sm">
+              <a href="#projects" className="whitespace-nowrap rounded-full bg-teal-500 px-5 py-2 font-semibold text-black">View my projects</a>
+              <a href={profile.github} target="_blank" rel="noreferrer" className="whitespace-nowrap rounded-full border border-teal-500 px-5 py-2">GitHub</a>
+              <a href="/resume.pdf" download className="whitespace-nowrap rounded-full border border-teal-500 px-5 py-2">Download CV</a>
             </div>
           </div>
           <img src="/profile.png" alt={profile.name} className="mx-auto max-h-96 drop-shadow-[0_0_40px_#14b8a6]" />
