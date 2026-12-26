@@ -1,0 +1,9 @@
+{
+  "name": "Your Name",
+  "title": "IT Student, Software Development",
+  "about": "Write two or three sentences about yourself.",
+  "skills": ["Python", "FastAPI", "Next.js"],
+  "projects": [
+    { "name": "Project name", "description": "What it does and what you did." }
+  ]
+}

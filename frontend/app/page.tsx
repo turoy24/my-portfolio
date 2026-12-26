@@ -1,14 +1,25 @@
-const profile = {
-  name: "Your Name",
-  title: "IT Student, Software Development",
-  about: "Write two or three sentences about yourself.",
-  skills: ["Python", "FastAPI", "Next.js"],
-  projects: [
-    { name: "Project name", description: "What it does and what you did." },
-  ],
+"use client";
+
+import { useEffect, useState } from "react";
+
+type Profile = {
+  name: string;
+  title: string;
+  about: string;
+  skills: string[];
+  projects: { name: string; description: string }[];
 };
 
 export default function Home() {
+  const [profile, setProfile] = useState<Profile | null>(null);
+
+  useEffect(() => {
+    fetch("http://127.0.0.1:8000/api/profile")
+      .then((res) => res.json())
+      .then(setProfile);
+  }, []);
+
+  if (!profile) return <p className="p-6">Loading...</p>;
   return (
     <main className="mx-auto max-w-3xl space-y-12 p-6">
       <section>
