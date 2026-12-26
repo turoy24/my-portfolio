@@ -11,6 +11,7 @@ type Profile = {
   about: string;
   education: string;
   github: string;
+  email: string;
   skills: string[];
   projects: { name: string; description: string }[];
 };
@@ -38,6 +39,7 @@ export default function Home() {
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
           </div>
         </div>
       </nav>
@@ -53,6 +55,7 @@ export default function Home() {
             <div className="mt-6 flex gap-3">
               <a href="#projects" className="rounded-full bg-teal-500 px-5 py-2 font-semibold text-black">View my projects</a>
               <a href={profile.github} target="_blank" rel="noreferrer" className="rounded-full border border-teal-500 px-5 py-2">GitHub</a>
+              <a href="/resume.pdf" download className="rounded-full border border-teal-500 px-5 py-2">Download CV</a>
             </div>
           </div>
           <img src="/profile.png" alt={profile.name} className="mx-auto max-h-96 drop-shadow-[0_0_40px_#14b8a6]" />
@@ -82,6 +85,14 @@ export default function Home() {
               </div>
             ))}
           </div>
+        </section>
+
+        <section id="contact" className={`scroll-mt-28 ${card}`}>
+          <h2 className={heading}>Contact</h2>
+          <p className="mt-3">Let’s build something together.</p>
+          <a className="mt-3 inline-block text-teal-400 underline" href={`mailto:${profile.email}`}>
+            {profile.email}
+          </a>
         </section>
       </main>
 
