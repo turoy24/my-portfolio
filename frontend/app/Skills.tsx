@@ -14,6 +14,14 @@ type Props = {
   projects: { name: string; technologies?: string[] }[];
 };
 
+const icons: Record<string, string> = {
+  Python: "python",
+  FastAPI: "fastapi",
+  "Next.js": "nextjs",
+  TypeScript: "typescript",
+  "Tailwind CSS": "tailwindcss",
+};
+
 export default function Skills({ skills, projects }: Props) {
   const [category, setCategory] = useState("All");
   const [selected, setSelected] = useState("");
@@ -39,7 +47,14 @@ export default function Skills({ skills, projects }: Props) {
           <motion.button layout key={skill} onClick={() => setSelected(skill)}
             whileHover={{ scale: 1.08, y: -4 }} whileTap={{ scale: 0.95 }}
             className={`rounded-xl border px-6 py-4 ${selected === skill ? "border-teal-300 bg-teal-900/50" : "border-teal-900"}`}>
-            {skill}
+            {icons[skill] && (
+              <img
+                src={`https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/${icons[skill]}/${icons[skill]}-original.svg`}
+                alt=""
+                className="mx-auto mb-2 h-9 w-9 rounded-lg bg-white p-1"
+              />
+            )}
+            <span className="text-sm">{skill}</span>
           </motion.button>
         ))}
       </div>

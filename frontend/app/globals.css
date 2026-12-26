@@ -17,15 +17,14 @@ body {
 nav { backdrop-filter: blur(12px); box-shadow: 0 8px 30px rgba(16,185,129,.12); }
 nav a:hover { color: #2dd4bf; }
 
-main > section:first-child { min-height: 75vh; }
-main h1 { font-size: clamp(2.75rem, 7vw, 4.5rem); line-height: 1.05; }
-main h1 span {
+.hero { min-height: 70vh; }
+.hero h1 { font-size: clamp(2.75rem, 7vw, 4.5rem); line-height: 1.05; }
+.hero h1 span {
   background: linear-gradient(90deg, #34d399, #22d3ee);
   background-clip: text;
   color: transparent;
 }
-
-main > section:first-child img {
+.hero img {
   background: radial-gradient(circle, rgba(16,185,129,.55), transparent 68%);
   border-bottom: 3px solid #2dd4bf;
   border-radius: 0 0 50% 50%;
@@ -37,8 +36,6 @@ main > section:first-child img {
   border-color: rgba(45,212,191,.3);
   box-shadow: 0 20px 50px rgba(0,0,0,.4);
 }
-
-#projects .grid { grid-template-columns: 1fr; }
 
 #skills button {
   background: rgba(6,78,70,.45);
@@ -62,38 +59,4 @@ a.rounded-full:hover, button:hover, summary:hover { box-shadow: 0 0 22px rgba(45
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; scroll-behavior: auto !important; }
-}
-
-@media (min-width: 900px) {
-  main {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 1.25rem;
-    max-width: 1200px;
-    padding-top: 1rem;
-  }
-  nav > div { max-width: 1200px; }
-  main > * { margin: 0 !important; }
-
-  main > :nth-child(1) { grid-column: 1 / -1; }
-  main > :nth-child(2) { grid-column: span 5; }
-  main > :nth-child(3) { grid-column: span 7; }
-  main > :nth-child(4) { grid-column: span 8; }
-  main > :nth-child(5) { grid-column: span 4; }
-  main > div > section { height: 100%; }
-
-  main > section:first-child { min-height: 0; }
-  main > section:first-child img { max-height: 320px; }
-  main h1 { font-size: 3.25rem; }
-
-  #skills button { padding: .6rem 1rem; }
-
-  #projects .grid > div:has(> img) {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 1.25rem;
-    align-content: center;
-  }
-  #projects .grid > div > img { grid-row: 1 / span 4; align-self: center; margin: 0; }
-  #projects .grid > div > button { justify-self: start; }
 }
