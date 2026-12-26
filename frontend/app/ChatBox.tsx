@@ -12,27 +12,27 @@ const suggestions = [
 
 export default function ChatBox() {
   const [message, setMessage] = useState("");
-  const [reply, setReply] = useState("");
+    const [chat, setChat] = useState<{ role: "user" | "model"; text: string }[]>([]);
   const [loading, setLoading] = useState(false);
 
-  async function send(question = message) {
+    async function send(question = message) {
     if (!question.trim() || loading) return;
+    const history = chat.slice(-6).map((t) => ({ ...t, text: t.text.slice(0, 2000) }));
     setLoading(true);
-    setReply("");
+    setMessage("");
+    setChat((c) => [...c, { role: "user", text: question }]);
+    let text = "Sorry, something went wrong. Please try again.";
     try {
       const res = await fetch(`${API_URL}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: question }),
+        body: JSON.stringify({ message: question, history }),
       });
-      if (!res.ok) throw new Error();
-      const data = await res.json();
-      setReply(data.reply);
-    } catch {
-      setReply("Sorry, something went wrong. Please try again.");
-    } finally {
-      setLoading(false);
-    }
+      if (res.status === 429) text = "Too many questions. Please wait a minute.";
+      else if (res.ok) text = (await res.json()).reply;
+    } catch {}
+    setChat((c) => [...c, { role: "model", text }]);
+    setLoading(false);
   }
 
   return (
@@ -48,7 +48,6 @@ export default function ChatBox() {
             key={q}
             className="rounded-full border border-teal-700 px-3 py-1 text-sm"
             onClick={() => {
-              setMessage(q);
               send(q);
             }}
             disabled={loading}
@@ -76,7 +75,14 @@ export default function ChatBox() {
         </button>
       </div>
 
-      {reply && <p className="mt-3 whitespace-pre-wrap">{reply}</p>}
+      <div className="mt-3 flex flex-col gap-2">
+        {chat.map((t, i) => (
+          <p key={i} className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3 py-2 text-sm ${t.role === "user" ? "self-end bg-teal-500 text-black" : "self-start bg-teal-900/50"}`}>
+            {t.text}
+          </p>
+        ))}
+        {loading && <p className="text-sm opacity-70">Troy AI is typing...</p>}
+      </div>
     </section>
   );
 }

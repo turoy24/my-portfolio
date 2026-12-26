@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 import time
 from fastapi import HTTPException, Request
 import os
+from typing import Literal
 
 load_dotenv()
 app = FastAPI()
@@ -31,8 +32,13 @@ def get_profile():
 
 client = genai.Client()
 
+class Turn(BaseModel):
+    role: Literal["user", "model"]
+    text: str = Field(max_length=2000)
+
 class Question(BaseModel):
     message: str = Field(min_length=1, max_length=500)
+    history: list[Turn] = Field(default_factory=list, max_length=6)
 
 recent_requests: dict[str, list[float]] = {}
 
@@ -46,7 +52,10 @@ def chat(q: Question, request: Request):
     recent_requests[ip] = recent + [now]
     response = client.models.generate_content(
         model="gemini-3.5-flash-lite",
-        contents=q.message,
+        contents=[
+            types.Content(role=t.role, parts=[types.Part(text=t.text)])
+            for t in q.history
+        ] + [types.Content(role="user", parts=[types.Part(text=q.message)])],
         config=types.GenerateContentConfig(
             system_instruction=(
                 "Answer questions about this person using only this profile. "
